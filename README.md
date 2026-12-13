@@ -4,24 +4,24 @@
 ![Supported platforms](https://badgen.net/pub/flutter-platform/animation_tools?style=for-the-badge)
 ![Supported SDKs](https://badgen.net/pub/dart-platform/animation_tools?style=for-the-badge)
 
-![Cover - Animation Tools](https://raw.githubusercontent.com/signmotion/animation_tools/master/images/cover.webp)
+![Cover - Animation Tools](https://raw.githubusercontent.com/syrokomskyi/animation_tools/master/images/cover.webp)
 
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Pub Package](https://img.shields.io/pub/v/animation_tools.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/animation_tools)
-[![Code Size](https://img.shields.io/github/languages/code-size/signmotion/animation_tools?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/animation_tools)
+[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/animation_tools?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/animation_tools)
 [![Publisher](https://img.shields.io/pub/publisher/animation_tools?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/signmotion/animation_tools/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/signmotion/animation_tools/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/signmotion/animation_tools?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/animation_tools/pulls)
-[![Issues](https://img.shields.io/github/issues/signmotion/animation_tools?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/animation_tools/issues)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/animation_tools/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/animation_tools/actions)
+[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/animation_tools?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/animation_tools/pulls)
+[![Issues](https://img.shields.io/github/issues/syrokomskyi/animation_tools?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/animation_tools/issues)
 [![Pub Score](https://img.shields.io/pub/points/animation_tools?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/animation_tools/score)
 
-The standardized command-line easy-to-use and [well-tested](https://github.com/signmotion/animation_tools/tree/master/test) Dart tool for processing animations in ~~any formats~~ **Spine** format.
+The standardized command-line easy-to-use and [well-tested](https://github.com/syrokomskyi/animation_tools/tree/master/test) Dart tool for processing animations in ~~any formats~~ **Spine** format.
 Feel free to use it in your awesome project.
 
-[![CodeFactor](https://codefactor.io/repository/github/signmotion/animation_tools/badge?style=for-the-badge)](https://codefactor.io/repository/github/signmotion/animation_tools)
+[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/animation_tools/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/animation_tools)
 
-Share some ❤️ and star repo to support the [Animation Tools](https://github.com/signmotion/animation_tools).
+Share some ❤️ and star repo to support the [Animation Tools](https://github.com/syrokomskyi/animation_tools).
 
 _If you write an article about **AnimationTools** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
 
@@ -1370,7 +1370,7 @@ owl_wing_left
 
 ### image
 
-![Spine animation tools](https://raw.githubusercontent.com/signmotion/animation_tools/master/test/data/owl/owl.webp)
+![Spine animation tools](https://raw.githubusercontent.com/syrokomskyi/animation_tools/master/test/data/owl/owl.webp)
 
 ## ✨ What's New
 
@@ -1378,7 +1378,7 @@ Look at [changelog](https://pub.dev/packages/animation_tools/changelog).
 
 ## 👋 Welcome
 
-If you encounter any problems, feel free to [open an issue](https://github.com/signmotion/animation_tools/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/signmotion/animation_tools/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/animation_tools/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/animation_tools/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
 
 Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
 
@@ -1390,7 +1390,7 @@ If this is your first contribution, I'll leave you with some of the best links I
 - [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
 
 The package **AnimationTools** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/signmotion/animation_tools). Feel free to report issues
+[GitHub](https://github.com/syrokomskyi/animation_tools). Feel free to report issues
 or create a pull-request there.
 
 General questions are best asked on
@@ -1418,4 +1418,4 @@ Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambit
 
 Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/signmotion/fresher "Keeps Projects Up to Date")
+[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
