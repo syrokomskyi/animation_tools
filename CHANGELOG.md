@@ -3,6 +3,13 @@
 All notable changes to the project `AnimationTools` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Fixed `copy` to reject overlapping source and destination folders before deleting anything.
+- Fixed scaled textures to remain valid WebP files.
+- Fixed missing-animation handling and move-animation logging.
+- Fixed signed integer parsing in texture atlas values.
+
 ## 0.2.8
 
 - Upgraded [Fresher badge](https://github.com/signmotion/fresher).

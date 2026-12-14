@@ -97,6 +97,18 @@ class SpineAnimationTools extends AnimationTools {
         '\n');
 
     final destination = Directory(destinationPath);
+    final sourceCanonical = path.canonicalize(current.path);
+    final destinationCanonical = path.canonicalize(destination.path);
+    final overlaps = path.equals(sourceCanonical, destinationCanonical) ||
+        path.isWithin(sourceCanonical, destinationCanonical) ||
+        path.isWithin(destinationCanonical, sourceCanonical);
+    if (overlaps) {
+      throw ArgumentError.value(
+        destinationPath,
+        'destinationPath',
+        'must not be the source folder or overlap it',
+      );
+    }
 
     // 1) Clear destination path.
     var step = 1;
@@ -245,7 +257,7 @@ class SpineAnimationTools extends AnimationTools {
       animations =
           (skeleton.json['animations'] ?? <String, dynamic>{}) as JsonMap;
 
-      if (animations.isEmpty) {
+      if (!animations.containsKey(nameFrom)) {
         print('$currentIndent\tAnimation `$nameFrom` not found into the `$p`.');
         return;
       }
@@ -267,7 +279,7 @@ class SpineAnimationTools extends AnimationTools {
       skeleton.save(moved);
 
       print('$currentIndent\tAnimation `$nameFrom` moved'
-          ' to `$nameFrom` into the `$p`.');
+          ' to `$nameTo` into the `$p`.');
     }
   }
 
@@ -294,7 +306,7 @@ class SpineAnimationTools extends AnimationTools {
       animations =
           (skeleton.json['animations'] ?? <String, dynamic>{}) as JsonMap;
 
-      if (animations.isEmpty) {
+      if (!animations.containsKey(name)) {
         print('$currentIndent\tAnimation `$name` not found into the `$p`.');
         return;
       }
@@ -346,7 +358,7 @@ class SpineAnimationTools extends AnimationTools {
         interpolation: Interpolation.nearest,
       );
 
-      final encoded = encodePng(scaled);
+      final encoded = encodeWebP(scaled);
       file.writeAsBytesSync(encoded, flush: true);
 
       /* \todo Add a compress to WEBP format.

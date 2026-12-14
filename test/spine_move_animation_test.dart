@@ -32,4 +32,33 @@ void main() async {
     e.test('animations');
     e.test('');
   });
+  test('SpineSkeletonJson moveAnimation ignores a missing source key', () {
+    final temp = Directory.systemTemp.createTempSync('animation_tools_move');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final file = File('${temp.path}/owl.json')
+      ..writeAsBytesSync(File('$sourcePath/owl.json').readAsBytesSync());
+    final skeleton = SpineSkeletonJson(file);
+
+    final moved = skeleton.moveAnimation('missing', 'target');
+
+    expect((moved['animations'] as Map).containsKey('target'), isFalse);
+  });
+  test('SpineAnimationTools moveAnimation keeps a missing source absent',
+      () async {
+    final temp = Directory.systemTemp.createTempSync('animation_tools_move');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final source = Directory('${temp.path}/owl')..createSync();
+    for (final extension in ['atlas', 'json', 'webp']) {
+      File('test/data/owl/owl.$extension')
+          .copySync('${source.path}/owl.$extension');
+    }
+    final missing = SpineAnimationTools(source.path);
+
+    await missing.moveAnimation('missing', 'target');
+
+    final animations = (SpineSkeletonJson(File(missing.pathToFileSkeleton))
+        .json['animations'] as Map);
+    expect(animations.containsKey('target'), isFalse);
+    expect(animations.containsKey('idle_offset'), isTrue);
+  });
 }

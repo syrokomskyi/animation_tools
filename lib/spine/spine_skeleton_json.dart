@@ -53,6 +53,9 @@ class SpineSkeletonJson {
   JsonMap moveAnimation(String nameFrom, String nameTo) {
     final newJson = json;
     final animations = newJson['animations'] as JsonMap;
+    if (!animations.containsKey(nameFrom)) {
+      return newJson;
+    }
     animations[nameTo] = animations[nameFrom];
     animations.remove(nameFrom);
 

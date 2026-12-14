@@ -42,4 +42,14 @@ void main() {
     line.scale(0.75);
     expect(line.toString(), '  offset: 2, 2');
   });
+  test('SpineTextureAtlas XY.scale preserves negative coordinates', () {
+    const source = '  xy: -2, -690';
+    final line = XY(source);
+
+    expect(line.x, -2);
+    expect(line.y, -690);
+    line.scale(1);
+
+    expect(line.toString(), source);
+  });
 }

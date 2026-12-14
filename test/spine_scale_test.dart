@@ -106,6 +106,8 @@ void main() async {
       final sourceImage = decodeImage(sourceBytes)!;
 
       final bytes = File(tools.pathToFileTexture).readAsBytesSync();
+      expect(WebPDecoder().isValidFile(bytes), isTrue);
+      expect(PngDecoder().isValidFile(bytes), isFalse);
       final image = decodeImage(bytes)!;
       expect(image.width, (sourceImage.width * scale).round());
       expect(image.height, (sourceImage.height * scale).round());

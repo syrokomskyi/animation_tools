@@ -25,4 +25,20 @@ void main() async {
     expect(s.contains('$copyFolder.webp'), true);
     expect(s.contains('$sourceFolder.webp'), false);
   });
+  test('SpineAnimationTools copy rejects an overlapping destination', () async {
+    final temp = Directory.systemTemp.createTempSync('animation_tools_copy');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final source = Directory('${temp.path}/owl')..createSync();
+    for (final extension in ['atlas', 'json', 'webp']) {
+      File('test/data/owl/owl.$extension')
+          .copySync('${source.path}/owl.$extension');
+    }
+    final overlapping = SpineAnimationTools(source.path);
+
+    await expectLater(
+      overlapping.copy(source.path),
+      throwsA(const TypeMatcher<ArgumentError>()),
+    );
+    expect(File('${source.path}/owl.json').existsSync(), isTrue);
+  });
 }

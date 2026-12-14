@@ -82,7 +82,7 @@ abstract class SizedElement<T extends num> {
   SizedElement(this.raw) : assert(raw.isNotEmpty);
   String raw;
 
-  List<num> get numbers => RegExp(r'\d+')
+  List<num> get numbers => RegExp(r'-?\d+')
       .allMatches(raw)
       .map((match) => num.parse(match[0] ?? '-1'))
       .toList();
@@ -90,12 +90,12 @@ abstract class SizedElement<T extends num> {
   num get x => v(0);
 
   set x(num value) =>
-      raw = raw.replaceFirstMapped(RegExp(r'\d+,'), (match) => '$value,');
+      raw = raw.replaceFirstMapped(RegExp(r'-?\d+,'), (match) => '$value,');
 
   num get y => v(1);
 
   set y(num value) =>
-      raw = raw.replaceFirstMapped(RegExp(r', \d+'), (match) => ', $value');
+      raw = raw.replaceFirstMapped(RegExp(r', -?\d+'), (match) => ', $value');
 
   num v(int i) => numbers[i];
 
