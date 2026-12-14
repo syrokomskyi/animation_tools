@@ -1,7 +1,15 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/animation_tools/master/images/warpgogol-mark.png) open engineering
 
 Command-line tool and library for batch-processing Spine animation folders in Dart: copy, scale, rename, remove, and filter animations across the atlas, skeleton, and image files.
 Spine is the only supported format today; the tool runs on the Dart VM.
+
+API fingerprint:
+
+```dart
+final tools = SpineAnimationTools('./assets/owl');
+await tools.copy('./_output/owl_75');
+await tools.scale(0.75);
+```
 
 [![Pub version](https://img.shields.io/pub/v/animation_tools.svg)](https://pub.dev/packages/animation_tools)
 [![CI](https://github.com/syrokomskyi/animation_tools/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/animation_tools/actions/workflows/dart-ci.yml)
@@ -11,17 +19,29 @@ Spine is the only supported format today; the tool runs on the Dart VM.
 
 ## Quick start
 
-### AI-agent-assisted use
+### For coding agents
 
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
+Copy a task into your coding agent.
 
-**Integrate the package into your project:**
+**Integrate the package:**
 
-> Add the Dart package `animation_tools` to this project. Use `package:animation_tools/spine/spine_animation_tools.dart` and the package's `SpineAnimationTools` class instead of handwritten animation-file surgery. Create a minimal working example and make any required `pubspec.yaml` changes.
+```text
+Add the Dart package `animation_tools` to this project.
+
+Inspect the installed package version and public API. Use `package:animation_tools/spine/spine_animation_tools.dart` and the package's `SpineAnimationTools` class instead of handwritten animation-file surgery while preserving existing behavior. Handle relevant failures and resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 **Rescale a Spine animation set for a game build:**
 
-> Scale a folder of Spine animations to 75 percent with `animation_tools` in a Dart command-line program. Copy the source folder first, scale the copy, report which files changed, and make any required project changes.
+```text
+Scale a folder of Spine animations to 75 percent with `animation_tools` in a Dart command-line program.
+
+Copy the source folder first, scale the copy, and report which files changed. Use a small existing or newly created Spine fixture; do not mutate the only copy of source assets.
+
+Inspect the installed package version and public API before changing code. Preserve existing behavior, handle relevant failures and resource ownership, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 ### Deterministic setup
 
@@ -34,18 +54,33 @@ dart pub add animation_tools
 Import it:
 
 ```dart
-import 'package:animation_tools/animation_tools.dart';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:animation_tools/spine/spine_animation_tools.dart';
 ```
 
-Use the library to copy a Spine folder and scale the copy:
+Create a minimal Spine fixture, then copy and scale it:
 
 ```dart
-final tools = SpineAnimationTools('./assets/owl');
-await tools.copy('./_output/owl_75');
-await tools.scale(0.75);
+final dir = Directory('_output/owl_demo/owl')..createSync(recursive: true);
+File('${dir.path}/owl.json').writeAsStringSync(
+  '{"skeleton":{"x":0,"y":0,"width":1,"height":1},"bones":[{"name":"root"}],"animations":{"idle":{}}}',
+);
+File('${dir.path}/owl.atlas').writeAsStringSync(
+  'owl.webp\nsize: 1, 1\nformat: RGBA8888\nfilter: Linear, Linear\nrepeat: none\nregion\n  rotate: false\n  xy: 0, 0\n  size: 1, 1\n  orig: 1, 1\n  offset: 0, 0\n  index: -1\n',
+);
+File('${dir.path}/owl.webp').writeAsBytesSync(base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ'
+  'AAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+));
+
+final tools = SpineAnimationTools(dir.path);
+await tools.copy('_output/owl_demo/owl_scaled');
+await tools.scale(2);
 ```
 
-Or drive the same operations from the command line — see the usage examples below.
+The embedded one-pixel PNG and the generated fixture make the smoke path reproducible without pre-existing assets. Use a real Spine folder for production animation work.
 
 ## Capability map
 
@@ -104,7 +139,7 @@ Options chain in one invocation: copy and scale compose, as in the first example
 
 Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 The package depends on `dart:io` and runs on the Dart VM — command-line and server. It does not compile for the browser.
 
@@ -115,6 +150,8 @@ Operations mutate files in place — scale included. Copy the animation folder f
 ## Verification
 
 CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+The workflow does not measure coverage, test the lower Dart SDK bound, or run matrix builds across operating systems.
 
 See [Dart CI](https://github.com/syrokomskyi/animation_tools/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/animation_tools/tree/master/test).
 
@@ -133,10 +170,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/animation_tools/master/images/warpgogol-mark.png) open engineering
