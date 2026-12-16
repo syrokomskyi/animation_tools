@@ -165,10 +165,10 @@ packages:
     dependency: "direct main"
     description:
       name: json_dart
-      sha256: aff02bc96175b6d7be6f9e6d015ec14a158fe774f205d3d7546d557e8c6c05a3
+      sha256: ecf11fa598a2881ee863937f3f588d600f2b981cf79b8f4d56c147fbd826644a
       url: "https://pub.dev"
     source: hosted
-    version: "0.1.5"
+    version: "1.0.0"
   lints:
     dependency: "direct dev"
     description:
