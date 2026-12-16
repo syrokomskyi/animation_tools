@@ -1,63 +1,97 @@
 # Changelog
 
-All notable changes to the project `AnimationTools` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
 
-- Fixed `copy` to reject overlapping source and destination folders before deleting anything.
-- Fixed scaled textures to remain valid WebP files.
-- Fixed missing-animation handling and move-animation logging.
-- Fixed signed integer parsing in texture atlas values.
+## 1.0.0
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Widened the `json_dart` constraint to accept both the previously published 0.x line and the 1.x stabilization line.
+
+### Fixed
+
+- `copy` now rejects overlapping source and destination folders before deleting anything.
+- Scaled textures remain valid WebP files.
+- Missing-animation handling and move-animation logging are corrected.
+- Signed integers in texture atlas values parse correctly.
 
 ## 0.2.8
 
-- Upgraded [Fresher badge](https://github.com/signmotion/fresher).
+### CI/Infra
+
+- Upgraded the Fresher provenance badge.
 
 ## 0.2.7
 
-- Enhanced a footer in `README`.
+### Docs
+
+- Improved the README footer.
 
 ## 0.2.6
 
-- Corrected `README`.
+### Docs
+
+- Corrected README content.
 
 ## 0.2.5
 
-- Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
+### Docs
+
+- Added the webduet.de link to README.
 
 ## 0.2.4
+
+### CI/Infra
 
 - Upgraded dependencies.
 
 ## 0.2.3
 
-- Updated cover.
+### Docs
+
+- Updated the cover artwork.
 
 ## 0.2.2
 
-- Provided documentation.
-- Enhanced `README`: added an opening speech in Welcome section, What's New section, shorted sentences, added a link to [CodeTriangle](https://codetriage.com), added a quality code badge, replaced badges with supported platforms to <https://badgen.net/pub>, updated a curated list, provided emojis to some sections, etc.
-- Added note to `pubspec.yaml` about version: compatible with <https://semver.org>.
-- Upgraded dependencies.
+### Docs
+
+- Expanded and reorganized the README, examples, badges, curated links, and contribution guidance.
+
+### CI/Infra
+
+- Upgraded dependencies and documented semver compatibility.
 
 ## 0.2.1
 
-- Added CI for GitHub.
-- Provided example.
-- Replaced local JSON extension with package `json_dart`.
-- Added badges to `README`.
+### Added
+
+- Added a runnable example.
+
+### Changed
+
+- Replaced the local JSON extension implementation with the `json_dart` package.
+
+### CI/Infra
+
+- Added GitHub CI and README badges.
 
 ## 0.2.0
 
-- Enhanced `README`.
-- Upgraded dependencies.
-- Provided the publication files.
+### CI/Infra
+
+- Prepared the package for publication and upgraded dependencies.
 
 ## 0.1.1
+
+### CI/Infra
 
 - Upgraded dependencies.
 
 ## 0.1.0
+
+### Added
 
 - Initial release.
