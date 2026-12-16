@@ -30,8 +30,9 @@ void main() async {
     addTearDown(() => temp.deleteSync(recursive: true));
     final source = Directory('${temp.path}/owl')..createSync();
     for (final extension in ['atlas', 'json', 'webp']) {
-      File('test/data/owl/owl.$extension')
-          .copySync('${source.path}/owl.$extension');
+      File(
+        'test/data/owl/owl.$extension',
+      ).copySync('${source.path}/owl.$extension');
     }
     final overlapping = SpineAnimationTools(source.path);
 

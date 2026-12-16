@@ -13,17 +13,10 @@ class SpineSkeletonJson {
   factory SpineSkeletonJson.path(String path) => SpineSkeletonJson(File(path));
 
   /// Fields for scale.
-  static const needToScaleRootFields = <String>[
-    'skeleton',
-  ];
+  static const needToScaleRootFields = <String>['skeleton'];
 
   /// Fields for scale.
-  static const needToScaleInnerFields = <String>[
-    'x',
-    'y',
-    'width',
-    'height',
-  ];
+  static const needToScaleInnerFields = <String>['x', 'y', 'width', 'height'];
 
   /// Working file for skeleton.
   final File file;
@@ -73,13 +66,13 @@ class SpineSkeletonJson {
 
   /// Scales animation.
   JsonMap scale(num s) => json.map(
-        (String name, dynamic value) => MapEntry<String, dynamic>(
-          name,
-          needToScaleRootFields.contains(name)
-              ? _scale(value as JsonMap, s)
-              : value,
-        ),
-      );
+    (String name, dynamic value) => MapEntry<String, dynamic>(
+      name,
+      needToScaleRootFields.contains(name)
+          ? _scale(value as JsonMap, s)
+          : value,
+    ),
+  );
 
   /// Save [newJson] to [file].
   void save(JsonMap newJson) =>

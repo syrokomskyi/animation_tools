@@ -35,15 +35,12 @@ void main() async {
     // skeleton
     {
       final json = File(tools.pathToFileSkeleton).readAsStringSync().jsonMap;
-      final ejson = File('$expectedPath/${tools.fileSkeleton}')
-          .readAsStringSync()
-          .jsonMap;
+      final ejson = File(
+        '$expectedPath/${tools.fileSkeleton}',
+      ).readAsStringSync().jsonMap;
 
       {
-        final e = ExpectJsonHelper(
-          json['skeleton'],
-          ejson['skeleton'],
-        );
+        final e = ExpectJsonHelper(json['skeleton'], ejson['skeleton']);
         e.test('x');
         e.test('y');
         e.test('width');
@@ -101,8 +98,9 @@ void main() async {
 
     // texture
     {
-      final sourceBytes =
-          File('$sourcePath/$sourceFolder.webp').readAsBytesSync();
+      final sourceBytes = File(
+        '$sourcePath/$sourceFolder.webp',
+      ).readAsBytesSync();
       final sourceImage = decodeImage(sourceBytes)!;
 
       final bytes = File(tools.pathToFileTexture).readAsBytesSync();

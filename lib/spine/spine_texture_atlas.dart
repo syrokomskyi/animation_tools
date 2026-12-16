@@ -82,10 +82,9 @@ abstract class SizedElement<T extends num> {
   SizedElement(this.raw) : assert(raw.isNotEmpty);
   String raw;
 
-  List<num> get numbers => RegExp(r'-?\d+')
-      .allMatches(raw)
-      .map((match) => num.parse(match[0] ?? '-1'))
-      .toList();
+  List<num> get numbers => RegExp(
+    r'-?\d+',
+  ).allMatches(raw).map((match) => num.parse(match[0] ?? '-1')).toList();
 
   num get x => v(0);
 

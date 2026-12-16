@@ -3,8 +3,8 @@ import 'package:test/test.dart';
 
 class ExpectJsonHelper {
   const ExpectJsonHelper(dynamic o, dynamic eo)
-      : o = o as JsonMap,
-        eo = eo as JsonMap;
+    : o = o as JsonMap,
+      eo = eo as JsonMap;
 
   final JsonMap o;
   final JsonMap eo;
@@ -19,7 +19,8 @@ class ExpectJsonHelper {
     expect(
       r,
       er,
-      reason: 'original\n${jsonEncoder(r)}'
+      reason:
+          'original\n${jsonEncoder(r)}'
           '\nexpected\n${jsonEncoder(er)}',
     );
   }

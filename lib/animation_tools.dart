@@ -6,8 +6,8 @@ import 'package:path/path.dart' as path;
 /// Base class for tools.
 abstract class AnimationTools {
   AnimationTools(String currentPath)
-      : assert(currentPath.isNotEmpty),
-        source = Directory(currentPath) {
+    : assert(currentPath.isNotEmpty),
+      source = Directory(currentPath) {
     assert(source.existsSync());
     current = source;
   }

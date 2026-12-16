@@ -25,8 +25,9 @@ void main() async {
     await tools.moveAnimation(animationMoveFrom, animationMoveTo);
 
     final json = SpineSkeletonJson.path(tools.pathToFileSkeleton).json;
-    final ejson =
-        SpineSkeletonJson.path('$expectedPath/${tools.fileSkeleton}').json;
+    final ejson = SpineSkeletonJson.path(
+      '$expectedPath/${tools.fileSkeleton}',
+    ).json;
 
     final e = ExpectJsonHelper(json, ejson);
     e.test('animations');
@@ -43,22 +44,28 @@ void main() async {
 
     expect((moved['animations'] as Map).containsKey('target'), isFalse);
   });
-  test('SpineAnimationTools moveAnimation keeps a missing source absent',
-      () async {
-    final temp = Directory.systemTemp.createTempSync('animation_tools_move');
-    addTearDown(() => temp.deleteSync(recursive: true));
-    final source = Directory('${temp.path}/owl')..createSync();
-    for (final extension in ['atlas', 'json', 'webp']) {
-      File('test/data/owl/owl.$extension')
-          .copySync('${source.path}/owl.$extension');
-    }
-    final missing = SpineAnimationTools(source.path);
+  test(
+    'SpineAnimationTools moveAnimation keeps a missing source absent',
+    () async {
+      final temp = Directory.systemTemp.createTempSync('animation_tools_move');
+      addTearDown(() => temp.deleteSync(recursive: true));
+      final source = Directory('${temp.path}/owl')..createSync();
+      for (final extension in ['atlas', 'json', 'webp']) {
+        File(
+          'test/data/owl/owl.$extension',
+        ).copySync('${source.path}/owl.$extension');
+      }
+      final missing = SpineAnimationTools(source.path);
 
-    await missing.moveAnimation('missing', 'target');
+      await missing.moveAnimation('missing', 'target');
 
-    final animations = (SpineSkeletonJson(File(missing.pathToFileSkeleton))
-        .json['animations'] as Map);
-    expect(animations.containsKey('target'), isFalse);
-    expect(animations.containsKey('idle_offset'), isTrue);
-  });
+      final animations =
+          (SpineSkeletonJson(
+                File(missing.pathToFileSkeleton),
+              ).json['animations']
+              as Map);
+      expect(animations.containsKey('target'), isFalse);
+      expect(animations.containsKey('idle_offset'), isTrue);
+    },
+  );
 }

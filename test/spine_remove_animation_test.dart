@@ -24,8 +24,9 @@ void main() async {
     await tools.removeAnimation(animationForRemove);
 
     final json = SpineSkeletonJson.path(tools.pathToFileSkeleton).json;
-    final ejson =
-        SpineSkeletonJson.path('$expectedPath/${tools.fileSkeleton}').json;
+    final ejson = SpineSkeletonJson.path(
+      '$expectedPath/${tools.fileSkeleton}',
+    ).json;
 
     final e = ExpectJsonHelper(json, ejson);
     e.test('animations');

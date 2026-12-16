@@ -43,16 +43,20 @@ class SpineAnimationTools extends AnimationTools {
 
   @override
   Future<void> check() async {
-    print('\n--check'
-        '\n\tsource: `$sourcePath`'
-        '\n');
+    print(
+      '\n--check'
+      '\n\tsource: `$sourcePath`'
+      '\n',
+    );
 
     // 1) Checking availability files.
     var step = 1;
     resetCurrentIndent();
     {
-      print('$currentIndent$step) Checking availability files'
-          ' for animation `${current.path}`...');
+      print(
+        '$currentIndent$step) Checking availability files'
+        ' for animation `${current.path}`...',
+      );
       if (!File(pathToFileAtlas).existsSync()) {
         throw Exception('Atlas not found by path `$pathToFileAtlas`.');
       }
@@ -65,25 +69,33 @@ class SpineAnimationTools extends AnimationTools {
         throw Exception('Texture not found by path `$pathToFileTexture`.');
       }
 
-      print('$currentIndent\tSuccess check availability'
-          ' for animation `${current.path}`.');
+      print(
+        '$currentIndent\tSuccess check availability'
+        ' for animation `${current.path}`.',
+      );
     }
 
     // 2) Checking reference.
     ++step;
     resetCurrentIndent();
     {
-      print('$currentIndent$step) Checking reference to texture'
-          ' for animation `${current.path}`...');
+      print(
+        '$currentIndent$step) Checking reference to texture'
+        ' for animation `${current.path}`...',
+      );
 
       final textureAtlas = SpineTextureAtlas(File(pathToFileAtlas));
       if (!textureAtlas.hasReferenceToTexture(fileTexture)) {
-        throw Exception('Reference to texture `$fileTexture`'
-            ' not found into the file `$pathToFileAtlas`.');
+        throw Exception(
+          'Reference to texture `$fileTexture`'
+          ' not found into the file `$pathToFileAtlas`.',
+        );
       }
 
-      print('$currentIndent\tSuccess check reference to texture'
-          ' for animation `${current.path}`.');
+      print(
+        '$currentIndent\tSuccess check reference to texture'
+        ' for animation `${current.path}`.',
+      );
     }
   }
 
@@ -91,15 +103,18 @@ class SpineAnimationTools extends AnimationTools {
   Future<void> copy(String destinationPath) async {
     assert(destinationPath.isNotEmpty);
 
-    print('\n--copy'
-        '\n\tsource: `$sourcePath`'
-        '\n\tdestinationPath: `$destinationPath`'
-        '\n');
+    print(
+      '\n--copy'
+      '\n\tsource: `$sourcePath`'
+      '\n\tdestinationPath: `$destinationPath`'
+      '\n',
+    );
 
     final destination = Directory(destinationPath);
     final sourceCanonical = path.canonicalize(current.path);
     final destinationCanonical = path.canonicalize(destination.path);
-    final overlaps = path.equals(sourceCanonical, destinationCanonical) ||
+    final overlaps =
+        path.equals(sourceCanonical, destinationCanonical) ||
         path.isWithin(sourceCanonical, destinationCanonical) ||
         path.isWithin(destinationCanonical, sourceCanonical);
     if (overlaps) {
@@ -114,27 +129,35 @@ class SpineAnimationTools extends AnimationTools {
     var step = 1;
     resetCurrentIndent();
     {
-      print('$currentIndent$step) Clearing destination path'
-          ' `${destination.path}`...');
+      print(
+        '$currentIndent$step) Clearing destination path'
+        ' `${destination.path}`...',
+      );
       if (destination.existsSync()) {
         destination.deleteSync(recursive: true);
       }
-      print('$currentIndent\tSuccess clear destination path'
-          ' `${destination.path}`.');
+      print(
+        '$currentIndent\tSuccess clear destination path'
+        ' `${destination.path}`.',
+      );
     }
 
     // 2) Copy files.
     ++step;
     resetCurrentIndent();
     {
-      print('$currentIndent$step) Copying animation'
-          ' from `${current.path}` to `${destination.path}`...');
+      print(
+        '$currentIndent$step) Copying animation'
+        ' from `${current.path}` to `${destination.path}`...',
+      );
       increaseCurrentIndent();
       _copyWithRenameFiles(current, destination);
       decreaseCurrentIndent();
       current = destination;
-      print('$currentIndent\tSuccess copy animation'
-          ' from `${current.path}` to `${destination.path}`.');
+      print(
+        '$currentIndent\tSuccess copy animation'
+        ' from `${current.path}` to `${destination.path}`.',
+      );
     }
 
     // 3) Rename dependencies into the file [fileAtlas].
@@ -155,21 +178,27 @@ class SpineAnimationTools extends AnimationTools {
 
   @override
   Future<void> delete() async {
-    print('\n--delete'
-        '\n\tsource: `$sourcePath`'
-        '\n');
+    print(
+      '\n--delete'
+      '\n\tsource: `$sourcePath`'
+      '\n',
+    );
 
     // 1) Delete files.
     const step = 1;
     resetCurrentIndent();
     {
-      print('$currentIndent$step) Deleting animation'
-          ' by path `${current.path}`...');
+      print(
+        '$currentIndent$step) Deleting animation'
+        ' by path `${current.path}`...',
+      );
       if (current.existsSync()) {
         current.delete(recursive: true);
       }
-      print('$currentIndent\tSuccess delete animation'
-          ' by path `${current.path}`.');
+      print(
+        '$currentIndent\tSuccess delete animation'
+        ' by path `${current.path}`.',
+      );
     }
   }
 
@@ -177,10 +206,12 @@ class SpineAnimationTools extends AnimationTools {
   Future<void> leaveAnimations(List<String> names) async {
     assert(names.isNotEmpty);
 
-    print('\n--leave_animations'
-        '\n\tsource: `$sourcePath`'
-        '\n\tnames: $names'
-        '\n');
+    print(
+      '\n--leave_animations'
+      '\n\tsource: `$sourcePath`'
+      '\n\tnames: $names'
+      '\n',
+    );
 
     // 1) Search animations.
     var step = 1;
@@ -188,8 +219,10 @@ class SpineAnimationTools extends AnimationTools {
     late final JsonMap animations;
     {
       final p = pathToFileSkeleton;
-      print('$currentIndent$step) Searching animations $names'
-          ' into the `$p`...');
+      print(
+        '$currentIndent$step) Searching animations $names'
+        ' into the `$p`...',
+      );
 
       final file = File(p);
       final skeleton = SpineSkeletonJson(file);
@@ -205,13 +238,17 @@ class SpineAnimationTools extends AnimationTools {
       }
 
       if (notFoundName != null) {
-        print('$currentIndent\tAnimation `$notFoundName` not found'
-            ' into the `$p`.');
+        print(
+          '$currentIndent\tAnimation `$notFoundName` not found'
+          ' into the `$p`.',
+        );
         return;
       }
 
-      print('$currentIndent\tAll animations - $names -'
-          ' found into the `$p`.');
+      print(
+        '$currentIndent\tAll animations - $names -'
+        ' found into the `$p`.',
+      );
     }
 
     // 2) Leave only animations.
@@ -219,16 +256,20 @@ class SpineAnimationTools extends AnimationTools {
     resetCurrentIndent();
     {
       final p = pathToFileSkeleton;
-      print('$currentIndent$step) Leave only animations $names'
-          ' into the `$p`...');
+      print(
+        '$currentIndent$step) Leave only animations $names'
+        ' into the `$p`...',
+      );
 
       final file = File(p);
       final skeleton = SpineSkeletonJson(file);
       final kept = skeleton.leaveAnimations(names);
       skeleton.save(kept);
 
-      print('$currentIndent\tOnly animations $names'
-          ' are kept into the `$p`.');
+      print(
+        '$currentIndent\tOnly animations $names'
+        ' are kept into the `$p`.',
+      );
     }
   }
 
@@ -237,11 +278,13 @@ class SpineAnimationTools extends AnimationTools {
     assert(nameFrom.isNotEmpty);
     assert(nameTo.isNotEmpty);
 
-    print('\n--move_animation'
-        '\n\tsource: `$sourcePath`'
-        '\n\tnameFrom: $nameFrom'
-        '\n\tnameTo: $nameTo'
-        '\n');
+    print(
+      '\n--move_animation'
+      '\n\tsource: `$sourcePath`'
+      '\n\tnameFrom: $nameFrom'
+      '\n\tnameTo: $nameTo'
+      '\n',
+    );
 
     // 1) Search animation.
     var step = 1;
@@ -250,7 +293,8 @@ class SpineAnimationTools extends AnimationTools {
     {
       final p = pathToFileSkeleton;
       print(
-          '$currentIndent$step) Searching animation `$nameFrom` into the `$p`...');
+        '$currentIndent$step) Searching animation `$nameFrom` into the `$p`...',
+      );
 
       final file = File(p);
       final skeleton = SpineSkeletonJson(file);
@@ -270,16 +314,20 @@ class SpineAnimationTools extends AnimationTools {
     resetCurrentIndent();
     {
       final p = pathToFileSkeleton;
-      print('$currentIndent$step) Moving animation `$nameFrom`'
-          ' to `$nameTo` into the `$p`...');
+      print(
+        '$currentIndent$step) Moving animation `$nameFrom`'
+        ' to `$nameTo` into the `$p`...',
+      );
 
       final file = File(p);
       final skeleton = SpineSkeletonJson(file);
       final moved = skeleton.moveAnimation(nameFrom, nameTo);
       skeleton.save(moved);
 
-      print('$currentIndent\tAnimation `$nameFrom` moved'
-          ' to `$nameTo` into the `$p`.');
+      print(
+        '$currentIndent\tAnimation `$nameFrom` moved'
+        ' to `$nameTo` into the `$p`.',
+      );
     }
   }
 
@@ -287,10 +335,12 @@ class SpineAnimationTools extends AnimationTools {
   Future<void> removeAnimation(String name) async {
     assert(name.isNotEmpty);
 
-    print('\n--remove_animation'
-        '\n\tsource: `$sourcePath`'
-        '\n\tname: $name'
-        '\n');
+    print(
+      '\n--remove_animation'
+      '\n\tsource: `$sourcePath`'
+      '\n\tname: $name'
+      '\n',
+    );
 
     // 1) Search animation.
     var step = 1;
@@ -299,7 +349,8 @@ class SpineAnimationTools extends AnimationTools {
     {
       final p = pathToFileSkeleton;
       print(
-          '$currentIndent$step) Searching animation `$name` into the `$p`...');
+        '$currentIndent$step) Searching animation `$name` into the `$p`...',
+      );
 
       final file = File(p);
       final skeleton = SpineSkeletonJson(file);
@@ -334,10 +385,12 @@ class SpineAnimationTools extends AnimationTools {
   Future<void> scale(num scale) async {
     assert(scale > 0);
 
-    print('\n--scale'
-        '\n\tsource: `$sourcePath`'
-        '\n\tscale: $scale'
-        '\n');
+    print(
+      '\n--scale'
+      '\n\tsource: `$sourcePath`'
+      '\n\tscale: $scale'
+      '\n',
+    );
 
     // 1) Scale texture.
     var step = 1;
@@ -425,8 +478,10 @@ class SpineAnimationTools extends AnimationTools {
         // replace just for uniform output to console
         final pathToFile = entity.path.replaceAll('\\', '/');
         final basename = path.basename(pathToFile);
-        final renamedBasename =
-            basename.replaceFirst(sourceFolder, destinationFolder);
+        final renamedBasename = basename.replaceFirst(
+          sourceFolder,
+          destinationFolder,
+        );
         final p = '${destination.path}/$renamedBasename';
         print('${currentIndent}Renamed file `$pathToFile` -> `$p`');
         entity.copySync(p);
@@ -435,11 +490,7 @@ class SpineAnimationTools extends AnimationTools {
     });
   }
 
-  void _renameContentFile(
-    File file,
-    Pattern from,
-    String replace,
-  ) {
+  void _renameContentFile(File file, Pattern from, String replace) {
     assert(file.existsSync());
 
     final s = file.readAsStringSync();
